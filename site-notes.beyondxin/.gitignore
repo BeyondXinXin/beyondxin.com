@@ -50,5 +50,3 @@ tests/
 .coverage
 htmlcov/
 .tox/
-
-mkdocs.yml

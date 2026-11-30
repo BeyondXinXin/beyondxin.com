@@ -22,5 +22,4 @@ pnpm build
 - `notes.beyondxin.com`：技术笔记与项目长文
 - `github.com/BeyondXinXin`：公开源码
 
-博客由 `src/content/blog` 中的 Markdown 动态生成。执行 `pnpm build` 时，如果仓库同级存在
-`MyNote/Blog`，会先同步最新文章；GitHub Actions 更新 `MyNote` 子模块后即可直接构建。
+博客直接读取仓库根目录下的 `MyNote/Blog`。

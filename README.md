@@ -1,3 +1,5 @@
+在 GitHub Actions 中手动运行 **Deploy websites**，会取一次最新的 `MyNote/main`，构建主站、读书站和笔记站，再依次发布。
+
 ## [beyondxin.com](https://beyondxin.com)
 
 | ![](https://img.beyondxin.top/2025/202511281632169.png) | ![](https://img.beyondxin.top/2025/202511281620537.png) |

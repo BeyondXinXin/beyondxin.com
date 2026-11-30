@@ -1,2 +1,2 @@
-mkdocs-materialx>=10.2.0
-mkdocs-glightbox
+mkdocs-materialx==10.2.3
+mkdocs-glightbox==0.5.3

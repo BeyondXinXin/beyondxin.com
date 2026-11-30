@@ -8,7 +8,6 @@
     "astro": "astro",
     "dev": "astro dev",
     "check": "astro check",
-    "prebuild": "node ./scripts/sync-blog.mjs",
     "build": "astro build",
     "preview": "astro preview"
   },

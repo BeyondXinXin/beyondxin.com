@@ -1,0 +1,70 @@
+name: Deploy websites
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-websites
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Fetch latest MyNote
+        env:
+          MYNOTE_KEY: ${{ secrets.GH_SSH_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          key="$RUNNER_TEMP/mynote-key"
+          trap 'rm -f "$key"' EXIT
+          (umask 077; printf '%s\n' "$MYNOTE_KEY" > "$key")
+          gh api meta --jq '.ssh_keys[] | "github.com " + .' > "$RUNNER_TEMP/github-hosts"
+          export GIT_SSH_COMMAND="ssh -i '$key' -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile='$RUNNER_TEMP/github-hosts'"
+          git -c 'url.git@github.com:.insteadOf=https://github.com/' submodule update --init --remote --depth 1 -- MyNote
+          echo "MyNote: $(git -C MyNote rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          test -n "$(find MyNote/Blog -name '*.md' ! -iname untitled.md -type f -print -quit)"
+          test -n "$(find MyNote/读书笔记 \( -name '*.md' -o -name '*.mdx' \) -type f -print -quit)"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.22'
+
+      - name: Build main site
+        working-directory: site-beyondxin
+        run: |
+          corepack pnpm install --frozen-lockfile
+          corepack pnpm build
+
+      - name: Build books site
+        working-directory: site-books.beyondxin
+        run: |
+          corepack pnpm install --frozen-lockfile
+          corepack pnpm build
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Build notes site
+        working-directory: site-notes.beyondxin
+        run: |
+          python -m pip install -r requirements.txt
+          python -m mkdocs build --clean
+
+      - name: Publish main, books and notes
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+        run: bash .github/scripts/publish-sites.sh

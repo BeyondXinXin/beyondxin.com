@@ -6,7 +6,7 @@ export const defaultConfig: ThemeConfig = {
     subtitle: '不那么正经的',
     author: 'BeyondXinXin',
     description: 'Unconventional Reading Notes',
-    website: 'https://books.beyondxin.top/',
+    website: 'https://books.beyondxin.com/',
     pageSize: 8,
     socialLinks: [],
     navLinks: [

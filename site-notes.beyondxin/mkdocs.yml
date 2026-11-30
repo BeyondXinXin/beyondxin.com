@@ -1,6 +1,6 @@
 site_name: Beyond欣 's Notes
 site_author: Beyond欣
-site_url: https://notes.beyondxin.top
+site_url: https://notes.beyondxin.com/
 site_description: ""
 copyright: <a href="https://beian.miit.gov.cn/" target="_blank">京ICP备2023033867号</a>
 
@@ -119,7 +119,7 @@ extra:
   generator: false # 隐藏页脚 “Made with Material for MkDocs”
   social: # 右下角的社交按钮
     - icon: fontawesome/brands/edge
-      link: https://www.beyondxin.top/
+      link: https://beyondxin.com/
     - icon: fontawesome/brands/bilibili
       link: https://space.bilibili.com/285016963
 
@@ -158,4 +158,5 @@ extra_css:
   # 配置 katex 样式
   - site-plugin/katex/katex.min.css
 
-# 导航版块
+hooks:
+  - project_nav.py
