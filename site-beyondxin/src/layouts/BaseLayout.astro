@@ -24,6 +24,7 @@ const canonicalUrl = new URL(Astro.url.pathname, site.url)
     <meta name="description" content={description} />
     <meta name="theme-color" content="#22272e" />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href={new URL('/rss.xml', site.url)} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&display=swap" rel="stylesheet" />

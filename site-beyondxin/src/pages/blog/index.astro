@@ -1,31 +1,10 @@
 ---
-import { getCollection } from 'astro:content'
 import { site } from '~/config'
-import { externalPosts } from '~/data/blog'
 import BaseLayout from '~/layouts/BaseLayout.astro'
-import { toBlogSlug } from '~/utils/blog'
+import { getBlogPosts } from '~/utils/blog'
 
-interface ListPost {
-  title: string
-  pubDate: Date
-  url: string
-}
-
-const contentPosts: ListPost[] = (await getCollection('blog')).map((post) => ({
-  title: post.data.title,
-  pubDate: post.data.pubDate,
-  url: `/blog/${toBlogSlug(post.id)}/`,
-}))
-
-const posts: ListPost[] = [
-  ...contentPosts,
-  ...externalPosts.map((post) => ({
-    ...post,
-    pubDate: new Date(`${post.pubDate}T00:00:00Z`),
-  })),
-].sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime())
-
-const years = new Map<number, ListPost[]>()
+const posts = await getBlogPosts()
+const years = new Map<number, typeof posts>()
 for (const post of posts) {
   const year = post.pubDate.getUTCFullYear()
   const group = years.get(year) ?? []
