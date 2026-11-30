@@ -1,0 +1,41 @@
+{
+  "name": "nuxt-app",
+  "private": true,
+  "scripts": {
+    "build": "nuxt generate",
+    "build:node": "nuxt build",
+    "dev": "nuxt dev",
+    "start": "echo Static build only. Deploy .output/public to your web server or CDN.",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@iconify-json/icon-park-outline": "^1.2.4",
+    "@iconify-json/mdi": "^1.2.3",
+    "@iconify-json/simple-icons": "^1.2.95",
+    "@pinia/nuxt": "^1.0.2",
+    "@vueuse/components": "^14.4.0",
+    "fetch-jsonp": "^1.4.0",
+    "pinia": "^4.0.3",
+    "solarlunar-es": "^1.0.9"
+  },
+  "devDependencies": {
+    "@types/node": "^26.5.0",
+    "@unocss/nuxt": "^66.10.1",
+    "autoprefixer": "^10.5.5",
+    "lint-staged": "^17.5.0",
+    "nuxt": "^4.5.2",
+    "postcss": "^8.5.28",
+    "sass": "^1.104.0",
+    "simple-git-hooks": "^2.14.0",
+    "typescript": "^5.9.3",
+    "unocss": "66.10.1",
+    "vite": "8.2.2",
+    "vue-tsc": "^3.3.11"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "pnpm lint-staged"
+  },
+  "packageManager": "pnpm@10.8.0+sha512.0e82714d1b5b43c74610193cb20734897c1d00de89d0e18420aebc5977fa13d780a9cb05734624e81ebd81cc876cd464794850641c48b9544326b5622ca29971"
+}

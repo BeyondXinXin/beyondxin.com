@@ -1,4 +1,4 @@
-在 GitHub Actions 中手动运行 **Deploy websites**，会取一次最新的 `MyNote/main`，构建主站、读书站和笔记站，再依次发布。
+在 GitHub Actions 中手动运行 **Deploy websites**，会取一次最新的 `MyNote/main`。五个站点全部构建或检查通过后，依次发布到各自的域名。
 
 ## [beyondxin.com](https://beyondxin.com)
 
@@ -24,3 +24,11 @@
 | ----- | ----- |
 
 基于 [Mkdocs](https://www.mkdocs.org/) 构建，主题「MaterialX」由 [jaywhj](https://github.com/jaywhj) 提供  
+
+## [xgp.beyondxin.com](https://xgp.beyondxin.com)
+
+西瓜皮工作室主页和游戏隐私政策，使用静态 HTML。
+
+## [navigation.beyondxin.com](https://navigation.beyondxin.com)
+
+浏览器起始页，使用 Nuxt 生成静态网站。

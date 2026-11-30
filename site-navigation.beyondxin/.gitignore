@@ -1,0 +1,9 @@
+.nuxt
+.output
+node_modules
+yarn.lock
+node-compile-cache
+tsx-*
+nuxt
+nuxt-app@
+/dist
