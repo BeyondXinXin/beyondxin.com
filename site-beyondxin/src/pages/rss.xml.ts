@@ -7,7 +7,7 @@ export async function GET() {
 
   return rss({
     title: site.name,
-    description: `${site.name}的博客与读书笔记`,
+    description: '记录一个普通程序员的创作、思考和生活。写技术、写工作、写副业，也写一个普通人如何在现实里慢慢往前走。',
     site: site.url,
     xmlns: { atom: 'http://www.w3.org/2005/Atom' },
     customData: [
