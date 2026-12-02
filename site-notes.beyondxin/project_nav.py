@@ -17,20 +17,38 @@ def page_title(path):
     return path.stem
 
 
+def read_order(vault):
+    path = vault / "mynote-order.json"
+    # Older MyNote snapshots kept the shared order in the plugin settings.
+    legacy = vault / ".obsidian/plugins/mynote-essentials/data.json"
+    if not path.exists() and legacy.is_file():
+        path = legacy
+    try:
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as error:
+        raise PluginError(f"无法读取 MyNote 排序文件 {path}：{error}") from error
+
+    if path == legacy and isinstance(data, dict):
+        data = data.get("order")
+    if not isinstance(data, dict):
+        raise PluginError(f"MyNote 排序格式错误：{path} 应包含目录路径到文件名列表的映射。")
+    return data
+
+
 @event_priority(100)
 def on_files(files, config):
     vault = Path(config.config_file_path).resolve().parent.parent / "MyNote"
-    settings = vault / ".obsidian/plugins/mynote-essentials/data.json"
-    order = json.loads(settings.read_text(encoding="utf-8-sig"))["order"]
+    order = read_order(vault)
 
     def in_project_order(folder, pages):
         names = order.get(folder, [])
         if not isinstance(names, list) or not all(isinstance(name, str) for name in names):
             raise PluginError(f"MyNote 排序格式错误：{folder}")
-        missing = pages.keys() - set(names)
+        ranks = {name: index for index, name in enumerate(names)}
+        missing = pages.keys() - ranks.keys()
         if missing:
             raise PluginError(f"MyNote 排序缺少 {folder} 下的 {', '.join(sorted(missing))}，请在 Obsidian 同步排序后推送。")
-        return [pages[name] for name in dict.fromkeys(names) if name in pages]
+        return [pages[name] for name in sorted(pages, key=ranks.__getitem__)]
 
     def section(folder):
         pages = {}
