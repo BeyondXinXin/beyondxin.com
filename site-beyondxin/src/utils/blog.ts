@@ -1,20 +1,14 @@
 import { getCollection } from 'astro:content'
-import { externalPosts } from '~/data/blog'
 
 export async function getBlogPosts() {
-  const contentPosts = (await getCollection('blog')).map((post) => ({
-    title: post.data.title,
-    pubDate: post.data.pubDate,
-    url: `/blog/${toBlogSlug(post.id)}/`,
-  }))
-
-  return [
-    ...contentPosts,
-    ...externalPosts.map((post) => ({
-      ...post,
-      pubDate: new Date(`${post.pubDate}T00:00:00Z`),
-    })),
-  ].sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime())
+  const posts = await getCollection('blog')
+  return posts
+    .map((post) => ({
+      title: post.data.title,
+      pubDate: post.data.pubDate,
+      url: `/blog/${toBlogSlug(post.id)}/`,
+    }))
+    .sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime())
 }
 
 export function toBlogSlug(id: string) {

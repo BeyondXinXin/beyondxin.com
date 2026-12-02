@@ -35,11 +35,7 @@ const formatDate = (date: Date) => `${date.getUTCMonth() + 1}月${date.getUTCDat
             <ul>
               {yearPosts.map((post) => (
                 <li>
-                  {post.url.startsWith('/') ? (
-                    <a href={post.url}>{post.title}</a>
-                  ) : (
-                    <a href={post.url} target="_blank" rel="noreferrer">{post.title}</a>
-                  )}
+                  <a href={post.url}>{post.title}</a>
                   <time datetime={post.pubDate.toISOString()}>{formatDate(post.pubDate)}</time>
                 </li>
               ))}
