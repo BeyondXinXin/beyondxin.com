@@ -1,7 +1,11 @@
 import { getCollection } from 'astro:content'
 
+export function getPublishedBlogEntries() {
+  return getCollection('blog', ({ data }) => !data.hidden)
+}
+
 export async function getBlogPosts() {
-  const posts = await getCollection('blog')
+  const posts = await getPublishedBlogEntries()
   return posts
     .map((post) => ({
       title: post.data.title,

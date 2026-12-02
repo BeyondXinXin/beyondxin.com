@@ -1,10 +1,10 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content'
+import { render, type CollectionEntry } from 'astro:content'
 import BaseLayout from '~/layouts/BaseLayout.astro'
-import { toBlogSlug } from '~/utils/blog'
+import { getPublishedBlogEntries, toBlogSlug } from '~/utils/blog'
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog')
+  const posts = await getPublishedBlogEntries()
 
   return posts.map((post) => ({
     params: { slug: toBlogSlug(post.id) },
