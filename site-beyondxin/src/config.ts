@@ -7,5 +7,6 @@ export const site = {
   author: 'Beyond欣',
   github: 'https://github.com/BeyondXinXin',
   bilibili: 'https://space.bilibili.com/285016963',
+  books: 'https://books.beyondxin.com/',
   notes: 'https://notes.beyondxin.com/',
 } as const

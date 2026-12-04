@@ -18,7 +18,8 @@ pnpm build
 
 站点内容分工：
 
-- `beyondxin.com`：个人介绍、博客与作品集
+- `beyondxin.com`：个人介绍与博客
+- `books.beyondxin.com`：读书笔记
 - `notes.beyondxin.com`：技术笔记与项目长文
 - `github.com/BeyondXinXin`：公开源码
 

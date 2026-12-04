@@ -1,5 +1,4 @@
 ---
-import { site } from '~/config'
 import BaseLayout from '~/layouts/BaseLayout.astro'
 import { getBlogPosts } from '~/utils/blog'
 
@@ -21,28 +20,22 @@ const formatDate = (date: Date) => `${date.getUTCMonth() + 1}月${date.getUTCDat
 
 <BaseLayout title="博客" description="Beyond欣的文章。" bodyClass="blog-page-layout">
   <div class="blog-page">
-    <nav class="blog-tabs" aria-label="内容站点">
-      <span aria-current="page">博客</span>
-      <a href="https://books.beyondxin.com/" target="_blank" rel="noreferrer">Books</a>
-      <a href={site.notes} target="_blank" rel="noreferrer">Notes</a>
-    </nav>
-
-    <div class="blog-posts">
-      {
-        postGroups.map(({ year, posts: yearPosts }) => (
-          <section class="post-year" aria-labelledby={`year-${year}`}>
-            <h1 id={`year-${year}`}>{year}</h1>
-            <ul>
-              {yearPosts.map((post) => (
-                <li>
-                  <a href={post.url}>{post.title}</a>
+    {
+      postGroups.map(({ year, posts: yearPosts }) => (
+        <section class="post-year" aria-labelledby={`year-${year}`}>
+          <h1 id={`year-${year}`}>{year}</h1>
+          <ul>
+            {yearPosts.map((post) => (
+              <li>
+                <a href={post.url}>
+                  <span>{post.title}</span>
                   <time datetime={post.pubDate.toISOString()}>{formatDate(post.pubDate)}</time>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))
-      }
-    </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
   </div>
 </BaseLayout>

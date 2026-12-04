@@ -2,16 +2,16 @@
 import { site } from '~/config'
 
 const pathname = Astro.url.pathname
+const blogCurrent = /^\/blog\/?$/.test(pathname) ? 'page' : pathname.startsWith('/blog/') ? 'location' : undefined
 ---
 
 <header class="site-header">
   <a class="site-logo" href="/" aria-label={`${site.name} 首页`}>Beyond Xin</a>
 
   <nav class="site-nav" aria-label="主导航">
-    <a href="/blog/">博客</a>
-    <a href="/projects/" aria-current={pathname.startsWith('/projects') ? 'page' : undefined}>
-      作品集
-    </a>
+    <a href="/blog/" aria-current={blogCurrent}>博客</a>
+    <a href={site.books} target="_blank" rel="noreferrer">Books</a>
+    <a href={site.notes} target="_blank" rel="noreferrer">Notes</a>
     <span class="site-nav__divider" aria-hidden="true"></span>
     <a class="icon-link" href={site.github} target="_blank" rel="noreferrer" aria-label="GitHub">
       <svg viewBox="0 0 24 24" aria-hidden="true">
