@@ -1,4 +1,4 @@
 [submodule "MyNote"]
 	path = MyNote
-	url = https://github.com/BeyondXinXin/MyNote.git
+	url = https://github.com/XinXinWorks/MyNote.git
 	branch = main

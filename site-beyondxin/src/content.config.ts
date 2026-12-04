@@ -3,7 +3,7 @@ import { glob } from 'astro/loaders'
 import { z } from 'astro/zod'
 
 const blog = defineCollection({
-  loader: glob({ pattern: ['**/*.md', '!**/[Uu][Nn][Tt][Ii][Tt][Ll][Ee][Dd].md'], base: '../MyNote/Blog' }),
+  loader: glob({ pattern: ['**/*.md', '!**/[Uu][Nn][Tt][Ii][Tt][Ll][Ee][Dd].md'], base: '../MyNote/_Blog' }),
   schema: z.object({
     title: z.string(),
     pubDate: z.coerce.date(),

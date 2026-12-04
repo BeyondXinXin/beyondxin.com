@@ -7,10 +7,6 @@ copyright: <a href="https://beian.miit.gov.cn/" target="_blank">京ICP备2023033
 # 控制生成的文档目录结构，false 表示不生成文件夹目录，直接指向文件
 use_directory_urls: false
 
-# 设置排除文件和文件夹
-exclude_docs: |
-  /drafts/
-
 # 主题板块
 theme:
   name: materialx

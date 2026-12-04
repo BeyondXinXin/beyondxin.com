@@ -6,9 +6,6 @@ from mkdocs.plugins import event_priority
 from mkdocs.structure.files import File
 
 
-SECTIONS = {"Qt", "VTK", "C++", "编程", "系统", "我的项目"}
-
-
 def page_title(path):
     with path.open(encoding="utf-8-sig") as note:
         for line in note:
@@ -19,25 +16,22 @@ def page_title(path):
 
 def read_order(vault):
     path = vault / "mynote-order.json"
-    # Older MyNote snapshots kept the shared order in the plugin settings.
-    legacy = vault / ".obsidian/plugins/mynote-essentials/data.json"
-    if not path.exists() and legacy.is_file():
-        path = legacy
     try:
         data = json.loads(path.read_text(encoding="utf-8-sig"))
     except (OSError, UnicodeError, json.JSONDecodeError) as error:
         raise PluginError(f"无法读取 MyNote 排序文件 {path}：{error}") from error
 
-    if path == legacy and isinstance(data, dict):
-        data = data.get("order")
-    if not isinstance(data, dict):
-        raise PluginError(f"MyNote 排序格式错误：{path} 应包含目录路径到文件名列表的映射。")
-    return data
+    if not isinstance(data, dict) or not isinstance(data.get("order"), dict):
+        raise PluginError(f"MyNote 排序格式错误：{path} 缺少 order 目录映射。")
+    return data["order"]
 
 
 @event_priority(100)
 def on_files(files, config):
     vault = Path(config.config_file_path).resolve().parent.parent / "MyNote"
+    workspace = vault / "_Notes"
+    if not workspace.is_dir() or workspace.is_symlink():
+        raise PluginError(f"找不到要发布的 MyNote 工作区：{workspace}")
     order = read_order(vault)
 
     def in_project_order(folder, pages):
@@ -60,21 +54,14 @@ def on_files(files, config):
                 if children:
                     pages[child.name] = {child.name: children}
             elif child.is_file():
-                relative = child.relative_to(vault).as_posix()
-                file = File(relative, str(vault), config.site_dir, config.use_directory_urls)
+                relative = child.relative_to(workspace).as_posix()
+                file = File(relative, str(workspace), config.site_dir, config.use_directory_urls)
                 files.append(file)
                 if file.is_documentation_page():
-                    pages[child.name] = {page_title(child): relative}
+                    title = "首页" if relative == "index.md" else page_title(child)
+                    pages[child.name] = {title: relative}
         return in_project_order(folder.relative_to(vault).as_posix(), pages)
 
-    sections = {}
-    for name in SECTIONS:
-        directory = vault / name
-        if not directory.is_dir() or directory.is_symlink():
-            raise PluginError(f"找不到要发布的 MyNote 目录：{name}")
-        pages = section(directory)
-        if pages:
-            sections[name] = {name: pages}
-    config.nav = in_project_order("/", sections)
+    config.nav = section(workspace)
     if not config.nav:
         raise PluginError("MyNote 笔记导航为空，请检查子模块和排序配置。")

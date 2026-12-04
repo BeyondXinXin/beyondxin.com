@@ -32,8 +32,9 @@ jobs:
           export GIT_SSH_COMMAND="ssh -i '$key' -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile='$RUNNER_TEMP/github-hosts'"
           git -c 'url.git@github.com:.insteadOf=https://github.com/' submodule update --init --remote --depth 1 -- MyNote
           echo "MyNote: $(git -C MyNote rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
-          test -n "$(find MyNote/Blog -name '*.md' ! -iname untitled.md -type f -print -quit)"
-          test -n "$(find MyNote/读书笔记 \( -name '*.md' -o -name '*.mdx' \) -type f -print -quit)"
+          test -n "$(find MyNote/_Blog -name '*.md' ! -iname untitled.md -type f -print -quit)"
+          test -n "$(find MyNote/_读书笔记 \( -name '*.md' -o -name '*.mdx' \) -type f -print -quit)"
+          test -f MyNote/_Notes/index.md
 
       - uses: actions/setup-node@v4
         with:

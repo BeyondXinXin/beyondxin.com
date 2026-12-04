@@ -22,4 +22,4 @@ pnpm build
 - `notes.beyondxin.com`：技术笔记与项目长文
 - `github.com/BeyondXinXin`：公开源码
 
-博客直接读取仓库根目录下的 `MyNote/Blog`。文章默认发布。在 Markdown 文件开头的 frontmatter 中设置 `hidden: true`，下次部署后该文章会从博客列表和 RSS 中移除，详情页也会下线。删除这个字段或设为 `false` 即可恢复发布。
+博客直接读取仓库根目录下的 `MyNote/_Blog`。文章默认发布。在 Markdown 文件开头的 frontmatter 中设置 `hidden: true`，下次部署后该文章会从博客列表和 RSS 中移除，详情页也会下线。删除这个字段或设为 `false` 即可恢复发布。
