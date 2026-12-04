@@ -57,9 +57,8 @@ def on_files(files, config):
                 relative = child.relative_to(workspace).as_posix()
                 file = File(relative, str(workspace), config.site_dir, config.use_directory_urls)
                 files.append(file)
-                if file.is_documentation_page():
-                    title = "首页" if relative == "index.md" else page_title(child)
-                    pages[child.name] = {title: relative}
+                if file.is_documentation_page() and relative != "index.md":
+                    pages[child.name] = {page_title(child): relative}
         return in_project_order(folder.relative_to(vault).as_posix(), pages)
 
     config.nav = section(workspace)

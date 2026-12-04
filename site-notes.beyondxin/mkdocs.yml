@@ -112,6 +112,7 @@ markdown_extensions:
 
 # 额外配置板块
 extra:
+  homepage: index.html
   generator: false # 隐藏页脚 “Made with Material for MkDocs”
   social: # 右下角的社交按钮
     - icon: fontawesome/brands/edge
