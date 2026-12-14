@@ -15,14 +15,14 @@ def page_title(path):
 
 
 def read_order(vault):
-    path = vault / "mynote-order.json"
+    path = vault / ".hush" / "notes.json"
     try:
         data = json.loads(path.read_text(encoding="utf-8-sig"))
     except (OSError, UnicodeError, json.JSONDecodeError) as error:
         raise PluginError(f"无法读取 MyNote 排序文件 {path}：{error}") from error
 
-    if not isinstance(data, dict) or not isinstance(data.get("order"), dict):
-        raise PluginError(f"MyNote 排序格式错误：{path} 缺少 order 目录映射。")
+    if not isinstance(data, dict) or data.get("version") != 1 or not isinstance(data.get("order"), dict):
+        raise PluginError(f"MyNote 配置无效：{path} 需要版本 1 和 order 目录映射。")
     return data["order"]
 
 
@@ -39,10 +39,8 @@ def on_files(files, config):
         if not isinstance(names, list) or not all(isinstance(name, str) for name in names):
             raise PluginError(f"MyNote 排序格式错误：{folder}")
         ranks = {name: index for index, name in enumerate(names)}
-        missing = pages.keys() - ranks.keys()
-        if missing:
-            raise PluginError(f"MyNote 排序缺少 {folder} 下的 {', '.join(sorted(missing))}，请在 Obsidian 同步排序后推送。")
-        return [pages[name] for name in sorted(pages, key=ranks.__getitem__)]
+        # Match Hush for new files created outside the notes view.
+        return [pages[name] for name in sorted(pages, key=lambda name: (ranks.get(name, -1), name))]
 
     def section(folder):
         pages = {}
